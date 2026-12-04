@@ -1,0 +1,3 @@
+[submodule "custom_lib"]
+	path = custom_lib
+	url = git@github.com:atiaisaac/My_Kicad_Library.git
