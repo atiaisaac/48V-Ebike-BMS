@@ -1,0 +1,3 @@
+if SENSOR
+	rsource "bq769x0/Kconfig"
+endif

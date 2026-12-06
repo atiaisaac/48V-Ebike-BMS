@@ -1,0 +1,35 @@
+# defines default kconfig symbols that serve as mandatory settings
+# used by the zephyr build system when building my project.
+# these software packages will always be available when the project
+# is built. Any additional software packages will be added based on 
+# board versions, to the application kconfig if needed.
+
+# SYSTEM LEVEL
+CONFIG_CLOCK_CONTROL=y
+CONFIG_MAIN_STACK_SIZE=2048
+
+# ENABLE USB DEVICE SUPPORT
+# CONFIG_USB_DEVICE_STACK_NEXT=y
+# CONFIG_USB_DEVICE_STACK=y
+
+# ENABLE USB CDC ACM (SERIAL)
+# CONFIG_USB_CDC_ACM=y
+CONFIG_SERIAL=y
+
+
+# LOGGING/CONSOLE
+CONFIG_CONSOLE=y
+CONFIG_UART_CONSOLE=y
+
+# GPIO
+CONFIG_GPIO=y
+
+# I2C
+CONFIG_I2C=y
+
+# SENSOR
+CONFIG_SENSOR=y
+
+# CAN
+CONFIG_CAN=y
+#CONFIG_CAN_ESP32_TWAI=y

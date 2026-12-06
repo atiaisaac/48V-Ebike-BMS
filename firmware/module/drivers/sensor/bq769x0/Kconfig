@@ -1,0 +1,6 @@
+config SENSOR_BQ769X0
+	bool "TI bq769x0 battery monitor and balancer"
+	depends on I2C
+	default y
+	help
+	  Enable driver for texas instruments bq769x0 battery monitor and balancer

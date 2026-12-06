@@ -1,0 +1,29 @@
+/*
+* This file defines configurations that details the physical pins connected to the
+* various drivers. For example, for i2c driver, which gpio pins and/or gpio mux
+* are they connected to.
+*/
+
+#include <zephyr/dt-bindings/pinctrl/esp-pinctrl-common.h>
+#include <dt-bindings/pinctrl/esp32s3-pinctrl.h>
+#include <zephyr/dt-bindings/pinctrl/esp32s3-gpio-sigmap.h>
+
+&pinctrl {
+	i2c0_default: i2c0_default {
+        group1 {
+            pinmux = <I2C0_SDA_GPIO11>,
+                    <I2C0_SCL_GPIO12>;
+            bias-pull-up;
+            drive-open-drain;
+            output-high;
+        };
+    };
+
+    twai_default: twai_default {
+        group1 {
+            pinmux = <TWAI_TX_GPIO41>,
+                    <TWAI_RX_GPIO42>;
+        };
+    };
+
+};

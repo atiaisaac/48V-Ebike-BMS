@@ -1,0 +1,11 @@
+&i2c0 {
+    status = "okay";
+};
+
+&twai {
+    status = "okay";
+};
+
+&dma {
+    status = "okay";
+};

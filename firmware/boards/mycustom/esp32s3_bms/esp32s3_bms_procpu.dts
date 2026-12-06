@@ -1,0 +1,78 @@
+/*
+* twai will be enabled in the application kconfig since not all boards will have that.
+* i2c will also be enabled in application kconfig along with the i2c sensors. The sensors
+* could change with different versions of the board.
+* bluetooth will also be enabled in the application config at a later time.
+*/
+
+/dts-v1/;
+
+#include <espressif/esp32s3/esp32s3.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <espressif/partitions_0x0_amp_4M.dtsi>
+#include "esp32s3_bms-pinctrl.dtsi"
+
+/ {
+    model = "Esp32s3_BMS";
+    compatible = "espressif,esp32s3";
+
+    aliases {
+        watchdog0 = &wdt0;
+    };
+
+    chosen {
+		zephyr,sram = &sram1;
+		zephyr,console = &usb_serial;
+		zephyr,shell-uart = &usb_serial;
+		zephyr,flash = &flash0;
+		zephyr,code-partition = &slot0_partition;
+		zephyr,bt-hci = &esp32_bt_hci;
+	};
+
+};
+
+&flash0 {
+	reg = <0x0 DT_SIZE_M(4)>;
+	ranges = <0x0 0x0 DT_SIZE_M(4)>;
+};
+
+&psram0 {
+	status = "okay";
+	size = <DT_SIZE_M(2)>;
+};
+
+&usb_serial {
+    status = "okay";
+};
+
+&gpio0 {
+    status = "okay";
+};
+
+&i2c0 {
+    clock-frequency = <I2C_BITRATE_STANDARD>;
+    pinctrl-0 = <&i2c0_default>;
+    pinctrl-names = "default";
+};
+
+&wdt0 {
+    status = "okay";
+};
+
+&trng0 {
+    status = "okay";
+};
+
+&twai {
+    pinctrl-0 = <&twai_default>;
+    pinctrl-names = "default";
+};
+
+&esp32_bt_hci {
+    status = "disabled";
+};
+
+&wifi {
+    status = "okay";
+};
+

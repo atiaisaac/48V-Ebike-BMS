@@ -1,0 +1,1 @@
+add_subdirectory_ifdef(CONFIG_SENSOR_BQ769X0 bq769x0)
