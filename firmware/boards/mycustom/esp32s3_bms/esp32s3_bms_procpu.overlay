@@ -1,5 +1,12 @@
 &i2c0 {
     status = "okay";
+    //zephyr, transfer-timeout-ms = <200>;
+    scl-timeout-us = <250000>; // to account for the BQ78350_R1's 200ms timeout on the SMB clock line
+
+    fuel_gauge: gauge@b {
+        compatible = "sbs,default-sbs-gauge", "sbs,sbs-gauge-new-api";
+        reg = <0x0b>;
+    };
 };
 
 &twai {

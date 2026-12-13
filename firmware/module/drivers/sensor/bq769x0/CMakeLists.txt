@@ -1,2 +1,0 @@
-zephyr_library()
-zephyr_library_sources_ifdef(CONFIG_SENSOR_BQ769X0 bq769x0.c)

@@ -18,6 +18,7 @@
 
     aliases {
         watchdog0 = &wdt0;
+        bq78350 = &fuel_gauge;
     };
 
     chosen {
@@ -73,6 +74,6 @@
 };
 
 &wifi {
-    status = "okay";
+    status = "disabled";
 };
 
