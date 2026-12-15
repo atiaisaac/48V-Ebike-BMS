@@ -1,3 +1,7 @@
-zephyr_library_name(bq78350)
-zephyr_library_sources(bq78350.c)
-zephyr_include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_sources(app PRIVATE
+    src/bq78350.c
+)
+
+target_include_directories(app PRIVATE
+    include
+)

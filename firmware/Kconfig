@@ -1,0 +1,30 @@
+choice APP_BMS_CELL_COUNT_CHOICE
+    prompt "Number of series strings in pack"
+    help
+        Select the number of series strings in the pack. This is used to configure the BMS
+        and is dependent on which bq769x0 AFE is used as well as cell chemistry and pack configuration.
+
+config APP_BMS_CELL_COUNT_5
+    bool "3 - 5 series strings"
+    help
+        If using bq76920 AFE
+
+config APP_BMS_CELL_COUNT_10
+    bool "6 - 10 series strings"
+    help
+        If using bq76930 AFE
+
+config APP_BMS_CELL_COUNT_15
+    bool "9 - 15 series strings"
+    help
+        If using bq76940 AFE
+
+endchoice
+
+config APP_BMS_CELL_COUNT
+    int
+    default 5 if APP_BMS_CELL_COUNT_5
+    default 10 if APP_BMS_CELL_COUNT_10
+    default 15 if APP_BMS_CELL_COUNT_15
+
+source "Kconfig.zephyr"
