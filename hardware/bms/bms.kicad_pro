@@ -429,7 +429,7 @@
         "uuid": "7b986a1f-8205-4ae9-9070-696cc35045dc"
       }
     ],
-    "used_designators": "#PWR1-10,D1-3,C1-27,TP1,R1-24,J1-4,Q1,U1-3",
+    "used_designators": "#PWR1-20,D1-3,C1-28,TP1,R1-31,J1-4,Q1-4,U1-3",
     "variants": []
   },
   "sheets": [
@@ -440,6 +440,10 @@
     [
       "39855005-7a22-4529-ac62-20bef826c7ae",
       "AFE"
+    ],
+    [
+      "1b6dd887-605f-4616-ab1a-d54eafa4c21e",
+      "companion"
     ]
   ],
   "text_variables": {},
